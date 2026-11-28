@@ -1,5 +1,5 @@
 class BinaryOperators:
-
+    operators = ['+','-','*','/','^','%','$','@','&']
     @staticmethod
     def addition(oper1:float,oper2:float) -> float :
         """

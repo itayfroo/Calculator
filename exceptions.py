@@ -1,9 +1,25 @@
+from typing import override
+
+
 class InvalidExpressionException(Exception):
 
-    def __init__(self,message:str):
+    def __init__(self,message:str=""):
         super().__init__()
-        self.__message = message
+        self.__message = f"InvalidExpressionException: {message}"
 
 
     def get_message(self):
         return self.__message
+
+
+class FactorialException(InvalidExpressionException):
+    def __init__(self,message:str =""):
+        super().__init__(f"FactorialException: {message}")
+
+
+
+
+class BracketsException(InvalidExpressionException):
+    def __init__(self,message:str =""):
+        super().__init__(f"BracketsException: {message}")
+

@@ -16,7 +16,10 @@ class Calculator:
             case '*': return bin.multiplication(a, b)
             case '/': return bin.devision(a,b)
             case '^': return bin.power(a,b)
-            case '@': return bin.
+            case '@': return bin.average(a,b)
+            case '$': return bin.maximum(a,b)
+            case '%': return bin.modulu(a,b)
+            case '&': return bin.minimum(a,b)
         return 0
 
 

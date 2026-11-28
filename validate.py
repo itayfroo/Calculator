@@ -28,6 +28,8 @@ class Validate:
         operators = BinaryOperators.operators
         for i in range(len(self._expression)):
             token = self._expression[i]
+            if token =='-':
+                continue
             if token in operators:
                 try:
                     if self._expression[i-1] != ')' and not Calculator.isNumber(str(self._expression[i-1])) or i==0:

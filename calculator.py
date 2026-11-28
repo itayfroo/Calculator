@@ -1,5 +1,3 @@
-import token
-
 from operators.precedence import OperatorPrecedence
 from operators.binary_operators import BinaryOperators as bin
 from operators.unary_operators import UnaryOperators as un
@@ -18,6 +16,7 @@ class Calculator:
             case '*': return bin.multiplication(a, b)
             case '/': return bin.devision(a,b)
             case '^': return bin.power(a,b)
+            case '@': return bin.
         return 0
 
 

@@ -1,8 +1,8 @@
 from exceptions import InvalidExpressionException, BracketsException
-from operators import unary_operators
+from operators.binary_operators import BinaryOperators
 from operators.precedence import OperatorPrecedence
 from operators.unary_operators import UnaryOperators
-
+from calculator import Calculator
 
 class Validate:
 
@@ -12,8 +12,33 @@ class Validate:
 
 
     @staticmethod
-    def check_char_validation(oper: str,operators) -> bool:
-        return oper.isdigit() or oper in operators
+    def check_char_validation(token: str,operators) -> bool:
+        """
+        :param token: char
+        :param operators: all operators
+        :return: True if char is a digit or an operator, else False
+        """
+        return token.isdigit() or token in operators
+
+
+    def _check_binary_operators(self) -> bool:
+        """
+        :return: True if every binary operand is between 2 operands, else raise InvalidExpressionException
+        """
+        operators = BinaryOperators.operators
+        for i in range(len(self._expression)):
+            token = self._expression[i]
+            if token in operators:
+                try:
+                    if self._expression[i-1] != ')' and not Calculator.isNumber(str(self._expression[i-1])) or i==0:
+                        raise InvalidExpressionException(f"Binary operator '{token}' has to come after an operand, "
+                                                         f"got {self._expression[i-1]} instead!")
+                    elif self._expression[i+1] != '(' and not Calculator.isNumber(str(self._expression[i+1])):
+                        raise InvalidExpressionException(f"Binary operator '{token}' has to come before an operand, "
+                                                 f"got {self._expression[i + 1]} instead!")
+                except:
+                    raise InvalidExpressionException(f"Not every binary operator is between 2 operands: '{token}'")
+        return True
 
 
     def _check_brackets_validation(self) -> bool:
@@ -59,4 +84,10 @@ class Validate:
 
 
     def validate_expression(self):
-        return self._check_brackets_validation() and self._check_right_unary_operators()
+        return (
+                self._check_brackets_validation()
+                and
+                self._check_right_unary_operators()
+                and
+                self._check_binary_operators()
+        )

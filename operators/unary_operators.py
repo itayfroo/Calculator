@@ -2,7 +2,7 @@ from exceptions import FactorialException
 from operators.binary_operators import BinaryOperators
 class UnaryOperators:
 
-    operators = {"left":["~","-"],"right":["!"]}
+    operators = {"left":["~","unary-"],"right":["!"]}
     @staticmethod
     def tilda(oper:float) -> float:
         """
@@ -21,9 +21,12 @@ class UnaryOperators:
             return 1
         if oper<0:
             raise FactorialException("Cant take negative factorial!")
-        if oper>999:
-            raise FactorialException("Maximum recursion depth exceeded(supports up to 999!)")
-        return BinaryOperators.multiplication(oper,UnaryOperators.factorial(oper-1))
+        answer=1
+        if float(int(oper)) != oper:
+            print(f"Factorial trunction: converted {oper}to int: {int(oper)}")
+        for i in range(2,int(oper+1)):
+            answer*=i
+        return float(answer)
 
     @staticmethod
     def unary_minus(oper:float) ->float:

@@ -1,8 +1,8 @@
 from exceptions import InvalidExpressionException, BracketsException
-from operators import unary_operators
+from operators.binary_operators import BinaryOperators
 from operators.precedence import OperatorPrecedence
 from operators.unary_operators import UnaryOperators
-
+from calculator import Calculator
 
 class Validate:
 
@@ -12,8 +12,46 @@ class Validate:
 
 
     @staticmethod
-    def check_char_validation(oper: str,operators) -> bool:
-        return oper.isdigit() or oper in operators
+    def check_char_validation(token: str,operators) -> bool:
+        """
+        :param token: char
+        :param operators: all operators
+        :return: True if char is a digit or an operator, else False
+        """
+        return token.isdigit() or token in operators
+
+    @staticmethod
+    def _not_legal_before_binary(token:str, i:int):
+        """
+
+        :param token: self._expression[i-1]
+        :param i: index
+        :return: True if the token is not legal before a binary operator, else False
+        """
+        return token != ')' and not Calculator.isNumber(token) \
+                        and not Calculator.is_right_unary_operator(token) or i==0
+
+    def _check_binary_operators(self) -> bool:
+        """
+        :return: True if every binary operand is between 2 operands, else raise InvalidExpressionException
+        """
+        operators = BinaryOperators.operators
+        for i in range(len(self._expression)):
+            token = self._expression[i]
+            if token =='-':
+                continue
+            if token in operators:
+                try:
+                    if Validate._not_legal_before_binary(str(self._expression[i-1]),i):
+                        raise InvalidExpressionException(f"Binary operator '{token}' has to come after an operand, "
+                                                        f"got {self._expression[i-1]} instead!")
+                    elif self._expression[i+1] != '(' and not Calculator.isNumber(str(self._expression[i+1]))\
+                            and not self._expression[i+1] not in UnaryOperators.operators["left"]:
+                        raise InvalidExpressionException(f"Binary operator '{token}' has to come before an operand, "
+                                                 f"got {self._expression[i + 1]} instead!")
+                except:
+                    raise InvalidExpressionException(f"Not every binary operator is between 2 operands: '{token}'")
+        return True
 
 
     def _check_brackets_validation(self) -> bool:
@@ -43,12 +81,15 @@ class Validate:
 
 
     def _check_right_unary_operators(self):
+        """
+        :return: True if every right unary operators
+        """
         operators = UnaryOperators.operators["right"]
         for i in range(len(self._expression)):
             if self._expression[i] in operators:
                 if i == 0:
                     raise InvalidExpressionException(f"'{self._expression[i]}' cant be first in expression!")
-                if self._expression[i-1] !=")":
+                if self._expression[i-1] !=")" and not Calculator.is_right_unary_operator(self._expression[i-1]):
                     try:
                         float(self._expression[i-1])
                     except:
@@ -59,4 +100,10 @@ class Validate:
 
 
     def validate_expression(self):
-        return self._check_brackets_validation() and self._check_right_unary_operators()
+        return (
+                self._check_brackets_validation()
+                and
+                self._check_right_unary_operators()
+                and
+                self._check_binary_operators()
+        )

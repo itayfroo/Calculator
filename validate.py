@@ -20,6 +20,16 @@ class Validate:
         """
         return token.isdigit() or token in operators
 
+    @staticmethod
+    def _not_legal_before_binary(token:str, i:int):
+        """
+
+        :param token: self._expression[i-1]
+        :param i: index
+        :return: True if the token is not legal before a binary operator, else False
+        """
+        return token != ')' and not Calculator.isNumber(token) \
+                        and not Calculator.is_right_unary_operator(token) or i==0
 
     def _check_binary_operators(self) -> bool:
         """
@@ -32,9 +42,9 @@ class Validate:
                 continue
             if token in operators:
                 try:
-                    if self._expression[i-1] != ')' and not Calculator.isNumber(str(self._expression[i-1])) or i==0:
+                    if Validate._not_legal_before_binary(str(self._expression[i-1]),i):
                         raise InvalidExpressionException(f"Binary operator '{token}' has to come after an operand, "
-                                                         f"got {self._expression[i-1]} instead!")
+                                                        f"got {self._expression[i-1]} instead!")
                     elif self._expression[i+1] != '(' and not Calculator.isNumber(str(self._expression[i+1])):
                         raise InvalidExpressionException(f"Binary operator '{token}' has to come before an operand, "
                                                  f"got {self._expression[i + 1]} instead!")
@@ -70,12 +80,15 @@ class Validate:
 
 
     def _check_right_unary_operators(self):
+        """
+        :return: True if every right unary operators
+        """
         operators = UnaryOperators.operators["right"]
         for i in range(len(self._expression)):
             if self._expression[i] in operators:
                 if i == 0:
                     raise InvalidExpressionException(f"'{self._expression[i]}' cant be first in expression!")
-                if self._expression[i-1] !=")":
+                if self._expression[i-1] !=")" and not Calculator.is_right_unary_operator(self._expression[i-1]):
                     try:
                         float(self._expression[i-1])
                     except:

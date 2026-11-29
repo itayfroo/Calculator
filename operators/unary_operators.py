@@ -2,7 +2,7 @@ from exceptions import FactorialException
 from operators.binary_operators import BinaryOperators
 class UnaryOperators:
 
-    operators = {"left":["~","-"],"right":["!"]}
+    operators = {"left":["~","unary-"],"right":["!"]}
     @staticmethod
     def tilda(oper:float) -> float:
         """
@@ -26,7 +26,7 @@ class UnaryOperators:
             print(f"Factorial trunction: converted {oper}to int: {int(oper)}")
         for i in range(2,int(oper+1)):
             answer*=i
-        return answer
+        return float(answer)
 
     @staticmethod
     def unary_minus(oper:float) ->float:

@@ -1,6 +1,9 @@
+from exceptions import InvalidExpressionException
 from operators.precedence import OperatorPrecedence
 from operators.binary_operators import BinaryOperators as bin
-from operators.unary_operators import UnaryOperators as un
+from operators.unary_operators import UnaryOperators as un, UnaryOperators
+
+
 class Calculator:
     precedences = OperatorPrecedence()
     precedences = precedences.get_operators_precedence()
@@ -9,7 +12,7 @@ class Calculator:
         return Calculator.precedences.get(c,-1)
 
     @staticmethod
-    def applyOperation(a, b, op):
+    def _applyBinaryOperation(a, b, op):
         match op:
             case '+': return bin.addition(a , b)
             case '-': return bin.substruction(a , b)
@@ -24,8 +27,16 @@ class Calculator:
 
 
     @staticmethod
+    def _applyUnaryOperation(val: float,op:str) -> float:
+        match op:
+            case '!': return UnaryOperators.factorial(val)
+        return 0.0
+
+
+    @staticmethod
     def isRightAssociative(op):
         return op == '^'
+
 
     @staticmethod
     def isNumber(token: str) -> bool:
@@ -46,45 +57,61 @@ class Calculator:
         return expression
 
     @staticmethod
+    def is_right_unary_operator(op:str) -> bool:
+        """
+        :param op: string operator
+        :return: True if op is right unary operator
+        """
+        operators = UnaryOperators.operators["right"]
+        return op in operators
+
+
+    @staticmethod
     def evaluateInfix(arr):
-        values = []
-        ops = []
-        arr = Calculator._make_list_strList(arr)
-        print(arr)
-        n = len(arr)
-        for i in range(n):
-            token = arr[i]
+        try:
+            values = []
+            ops = []
+            arr = Calculator._make_list_strList(arr)
+            n = len(arr)
+            for i in range(n):
+                token = arr[i]
 
-            # If it's a number, push to values stack
-            if Calculator.isNumber(token):
-                values.append(float(token))
-            elif token == "(":
-                ops.append('(')
+                if Calculator.isNumber(token):
+                    values.append(float(token))
 
-            elif token == ')':
-                while ops[-1]!='(':
-                    val2 = values.pop()
-                    val1 = values.pop()
-                    op = ops.pop()
-                    values.append(Calculator.applyOperation(val1, val2, op))
-                ops.pop()
-            else:
-                while (ops and (Calculator.precedence(ops[-1]) >= Calculator.precedence(token))
-                       and not Calculator.isRightAssociative(token)) and ops[-1]!='(':
-                    val2 = values.pop()
-                    val1 = values.pop()
-                    op = ops.pop()
-                    values.append(Calculator.applyOperation(val1, val2, op))
-                ops.append(token)
+                elif token == "(":
+                    ops.append(token)
 
-        # Process remaining operators
-        while ops:
-            val2 = values.pop()
-            val1 = values.pop()
-            op = ops.pop()
-            values.append(Calculator.applyOperation(val1, val2, op))
+                elif Calculator.is_right_unary_operator(token):
+                    val = values.pop()
+                    values.append(Calculator._applyUnaryOperation(val,token))
 
-        return values[0]
+                elif token == ')':
+                    while ops[-1]!='(':
+                        val2 = values.pop()
+                        val1 = values.pop()
+                        op = ops.pop()
+                        values.append(Calculator._applyBinaryOperation(val1, val2, op))
+                    ops.pop()
 
+                else:
+                    while (ops and (Calculator.precedence(ops[-1]) >= Calculator.precedence(token))
+                           and not Calculator.isRightAssociative(token)) and ops[-1]!='(':
+                        val2 = values.pop()
+                        val1 = values.pop()
+                        op = ops.pop()
+                        values.append(Calculator._applyBinaryOperation(val1, val2, op))
+                    ops.append(token)
+
+            # Process remaining operators
+            while ops:
+                val2 = values.pop()
+                val1 = values.pop()
+                op = ops.pop()
+                values.append(Calculator._applyBinaryOperation(val1, val2, op))
+
+            return values[0]
+        except Exception as e:
+            raise InvalidExpressionException(str(e))
 
 

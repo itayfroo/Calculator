@@ -13,20 +13,18 @@ class UnaryOperators:
 
     @staticmethod
     def factorial(oper: float) -> float:
-        """
-        :param oper: float
-        :return: oper!(if oper<0 return NegativeFactorialException)
-        """
-        if 0<=oper<2:
-            return 1
-        if oper<0:
-            raise FactorialException("Cant take negative factorial!")
-        answer=1
-        if float(int(oper)) != oper:
-            print(f"Factorial trunction: converted {oper}to int: {int(oper)}")
-        for i in range(2,int(oper+1)):
-            answer*=i
-        return float(answer)
+        if oper < 0:
+            raise FactorialException(
+                "Factorial cannot receive a negative number."
+            )
+        if oper % 1 != 0:
+            raise FactorialException(
+                "Factorial requires an integer."
+            )
+        answer = 1
+        for i in range(2, int(oper) + 1):
+            answer *= i
+        return answer
 
     @staticmethod
     def unary_minus(oper:float) ->float:

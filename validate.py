@@ -53,6 +53,21 @@ class Validate:
                     raise InvalidExpressionException(f"Not every binary operator is between 2 operands: '{token}'")
         return True
 
+    def _check_tildes(self):
+        """
+        :return: True if every tilde is single,
+        else raise InvalidExpressionException.
+        """
+        tilde = False
+        for token in self._expression:
+            if token == '~':
+                if tilde:
+                    raise InvalidExpressionException("~ operator has to be single!")
+                tilde = True
+
+            elif Calculator.isNumber(str(token)):
+                tilde = False
+        return True
 
     def _check_brackets_validation(self) -> bool:
         """
@@ -106,4 +121,6 @@ class Validate:
                 self._check_right_unary_operators()
                 and
                 self._check_binary_operators()
+                and
+                self._check_tildes()
         )

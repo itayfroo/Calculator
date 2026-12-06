@@ -9,7 +9,23 @@ class OperatorPrecedence:
 
 
     def _precedences(self):
-        operators = {"+":1,"-":1,"*":2,"/":2,"^":3,"%":4,"$":5,"&":5,"@":5,"~":6,"!":6,"unary-":7,"(":8,")":8}
+        operators = {
+            "+": 1,
+            "-": 1,
+            "*": 2,
+            "/": 2,
+            "unary-": 2.5,
+            "^": 3,
+            "%": 4,
+            "$": 5,
+            "&": 5,
+            "@": 5,
+            "~": 6,
+            "!": 6,
+            "sign-": 7,
+            "(": 8,
+            ")": 8
+        }
         self._precedence = operators
 
 

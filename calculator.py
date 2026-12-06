@@ -1,4 +1,4 @@
-from exceptions import InvalidExpressionException
+from exceptions import InvalidExpressionException, MathErrorException
 from operators.precedence import OperatorPrecedence
 from operators.binary_operators import BinaryOperators as bin
 from operators.unary_operators import UnaryOperators as un
@@ -7,6 +7,11 @@ from operators.unary_operators import UnaryOperators as un
 class Calculator:
     precedences = OperatorPrecedence()
     precedences = precedences.get_operators_precedence()
+
+    @staticmethod
+    def _is_real_number(num:float) ->bool:
+        return not isinstance(num,complex)
+
     @staticmethod
     def precedence(c:str):
         return Calculator.precedences.get(c,-1)
@@ -33,17 +38,16 @@ class Calculator:
 
 
     @staticmethod
-    def _applyUnaryOperation(val: float,op:str) -> float:
-        """
-        :param val: float value
-        :param op: unary operator
-        :return: unary operator of value
-        """
+    def _applyUnaryOperation(val: float, op: str):
         match op:
-            case '!': return un.factorial(val)
-            case '~': return un.tilda(val)
-            case 'unary-': return un.unary_minus(val)
-        return 0.0
+            case '!':
+                return un.factorial(val)
+            case '~':
+                return un.tilda(val)
+            case 'unary-' | 'sign-':
+                return un.unary_minus(val)
+            case _:
+                raise InvalidExpressionException(f"Unknown unary operator: {op}")
 
 
     @staticmethod
@@ -91,15 +95,37 @@ class Calculator:
         return op in operators
 
     @staticmethod
-    def _is_unary_minus(token:str,arr:list,i: int) -> bool:
+    def _classify_minus(arr: list, i: int) -> str:
         """
+        :param arr: expression
+        :param i: index
+        :return: type of '-'
+        """
+        if i == 0:
+            return "unary-"
+        previous = arr[i - 1]
+        if previous in ("(", "unary-"):
+            return "unary-"
+        if Calculator.isNumber(previous)or previous == ")" or Calculator.is_right_unary_operator(previous):
+            return "-"
+        return "sign-"
 
-        :param oper:
-        :return:
+    @staticmethod
+    def check_answer(answer) -> bool:
         """
-        return token == "-" and (i == 0 or arr[i - 1] == "(" or
-                (not Calculator.isNumber(arr[i - 1])and arr[i - 1] != ")"
-                 and not Calculator.is_right_unary_operator(arr[i - 1])))
+        :param answer: float answer
+        :return: True if the answer is valid else raise MathErrorException
+        """
+        if isinstance(answer, complex):
+            raise MathErrorException("Complex number!")
+        if answer != answer:
+            raise MathErrorException("Undefined mathematical result!")
+        if answer in (float("inf"), float("-inf")):
+            raise MathErrorException("Number exceeds supported range!")
+        return True
+
+
+
 
 
     @staticmethod
@@ -112,9 +138,9 @@ class Calculator:
 
             for i in range(n):
                 token = arr[i]
-
-                if Calculator._is_unary_minus(token,arr,i):
-                    token = "unary-"
+                if token == "-":
+                    token = Calculator._classify_minus(arr, i)
+                    arr[i] = token
 
                 if Calculator.isNumber(token):
                     values.append(float(token))
@@ -172,9 +198,17 @@ class Calculator:
             if len(values) != 1:
                 raise InvalidExpressionException("Invalid expression")
 
-            return values[0]
+
+            answer = values[0]
+            if Calculator.check_answer(answer):
+                return answer
+
+
+        except InvalidExpressionException:
+            raise
 
         except Exception as e:
-            raise InvalidExpressionException(e.__str__())
+            raise InvalidExpressionException(str(e)) from e
+
 
 

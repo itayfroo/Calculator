@@ -1,8 +1,10 @@
 from exceptions import FactorialException
 from operators.binary_operators import BinaryOperators
 class UnaryOperators:
-
-    operators = {"left":["~","unary-"],"right":["!"]}
+    operators = {
+        "left": ["~", "unary-", "sign-"],
+        "right": ["!"]
+    }
     @staticmethod
     def tilda(oper:float) -> float:
         """

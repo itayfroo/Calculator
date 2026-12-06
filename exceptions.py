@@ -1,8 +1,9 @@
 class InvalidExpressionException(Exception):
 
     def __init__(self,message:str=""):
-        super().__init__()
         self.__message = f"InvalidExpressionException: {message}"
+        super().__init__(self.__message)
+
 
 
     def get_message(self):
@@ -22,4 +23,8 @@ class BracketsException(InvalidExpressionException):
 class ExitCalculatorException(KeyboardInterrupt):
     def __init__(self):
         super().__init__("ExitCalculatorException: calculator was ended by terminal!")
-        
+
+class MathErrorException(InvalidExpressionException):
+
+    def __init__(self, message: str = ""):
+        super().__init__(f"MathErrorException: {message}")

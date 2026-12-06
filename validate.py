@@ -18,7 +18,7 @@ class Validate:
         :param operators: all operators
         :return: True if char is a digit or an operator, else False
         """
-        return token.isdigit() or token in operators
+        return token in "0123456789" or token in operators
 
     @staticmethod
     def _not_legal_before_binary(token:str, i:int):
@@ -30,6 +30,21 @@ class Validate:
         """
         return token != ')' and not Calculator.isNumber(token) \
                         and not Calculator.is_right_unary_operator(token) or i==0
+
+
+    def _check_before_closer(self):
+        """
+        :return: True if before every ) there is a valid token else raises InvalidExpressionException
+        """
+        for i in range(len(self._expression)):
+            try:
+                if self._expression[i] ==')':
+                    if not (Calculator.isNumber(str(self._expression[i-1])) or self._expression[i-1] ==')' or
+                    str(self._expression[i-1]) in UnaryOperators.operators["right"]):
+                        raise InvalidExpressionException("before ')' can come only operand or left unary operator")
+            except:
+                raise InvalidExpressionException("')' problem")
+        return True
 
     def _check_binary_operators(self) -> bool:
         """
@@ -45,14 +60,29 @@ class Validate:
                     if Validate._not_legal_before_binary(str(self._expression[i-1]),i):
                         raise InvalidExpressionException(f"Binary operator '{token}' has to come after an operand, "
                                                         f"got {self._expression[i-1]} instead!")
-                    elif self._expression[i+1] != '(' and not Calculator.isNumber(str(self._expression[i+1]))\
-                            and not self._expression[i+1] not in UnaryOperators.operators["left"]:
+                    elif not (self._expression[i + 1] in ("(", "-", "~")
+                    or Calculator.isNumber(str(self._expression[i + 1]))):
                         raise InvalidExpressionException(f"Binary operator '{token}' has to come before an operand, "
                                                  f"got {self._expression[i + 1]} instead!")
                 except:
                     raise InvalidExpressionException(f"Not every binary operator is between 2 operands: '{token}'")
         return True
 
+    def _check_tildes(self):
+        """
+        :return: True if every tilde is single,
+        else raise InvalidExpressionException.
+        """
+        tilde = False
+        for token in self._expression:
+            if token == '~':
+                if tilde:
+                    raise InvalidExpressionException("~ operator has to be single!")
+                tilde = True
+
+            elif Calculator.isNumber(str(token)):
+                tilde = False
+        return True
 
     def _check_brackets_validation(self) -> bool:
         """
@@ -96,8 +126,26 @@ class Validate:
                         raise InvalidExpressionException(f"Right unary operand has to come after a number!")
         return True
 
+    def _check_left_unary_operator(self):
+        arr = self._expression
+        for i, token in enumerate(arr):
+            if token != "~":
+                continue
+            if i > 0:
+                previous = arr[i - 1]
+                if Calculator.isNumber(str(previous))or previous in (")", "!"):
+                    raise InvalidExpressionException("Invalid tilde position")
 
+                if previous == "-":
+                    if i < 2 or not (Calculator.isNumber(str(arr[i - 2]))or arr[i - 2] in (")", "!")):
+                        raise InvalidExpressionException("Tilde cannot follow a prefix minus!")
+            j = i + 1
+            while j < len(arr) and arr[j] == "-":
+                j += 1
+            if j == len(arr) or not Calculator.isNumber(str(arr[j])):
+                raise InvalidExpressionException("Tilde requires a number")
 
+        return True
 
     def validate_expression(self):
         return (
@@ -106,4 +154,10 @@ class Validate:
                 self._check_right_unary_operators()
                 and
                 self._check_binary_operators()
+                and
+                self._check_tildes()
+                and
+                self._check_before_closer()
+                and
+                self._check_left_unary_operator()
         )

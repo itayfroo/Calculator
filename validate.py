@@ -39,7 +39,7 @@ class Validate:
         for i in range(len(self._expression)):
             try:
                 if self._expression[i] ==')':
-                    if not (Calculator.isNumber(str(self._expression[i-1])) or
+                    if not (Calculator.isNumber(str(self._expression[i-1])) or self._expression[i-1] ==')' or
                     str(self._expression[i-1]) in UnaryOperators.operators["right"]):
                         raise InvalidExpressionException("before ')' can come only operand or left unary operator")
             except:

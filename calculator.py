@@ -33,17 +33,16 @@ class Calculator:
 
 
     @staticmethod
-    def _applyUnaryOperation(val: float,op:str) -> float:
-        """
-        :param val: float value
-        :param op: unary operator
-        :return: unary operator of value
-        """
+    def _applyUnaryOperation(val: float, op: str):
         match op:
-            case '!': return un.factorial(val)
-            case '~': return un.tilda(val)
-            case 'unary-': return un.unary_minus(val)
-        return 0.0
+            case '!':
+                return un.factorial(val)
+            case '~':
+                return un.tilda(val)
+            case 'unary-' | 'sign-':
+                return un.unary_minus(val)
+            case _:
+                raise InvalidExpressionException(f"Unknown unary operator: {op}")
 
 
     @staticmethod
@@ -91,15 +90,20 @@ class Calculator:
         return op in operators
 
     @staticmethod
-    def _is_unary_minus(token:str,arr:list,i: int) -> bool:
+    def _classify_minus(arr: list, i: int) -> str:
         """
-
-        :param oper:
-        :return:
+        :param arr: expression
+        :param i: index
+        :return: type of '-'
         """
-        return token == "-" and (i == 0 or arr[i - 1] == "(" or
-                (not Calculator.isNumber(arr[i - 1])and arr[i - 1] != ")"
-                 and not Calculator.is_right_unary_operator(arr[i - 1])))
+        if i == 0:
+            return "unary-"
+        previous = arr[i - 1]
+        if previous in ("(", "unary-"):
+            return "unary-"
+        if Calculator.isNumber(previous)or previous == ")" or Calculator.is_right_unary_operator(previous):
+            return "-"
+        return "sign-"
 
 
     @staticmethod
@@ -113,8 +117,9 @@ class Calculator:
             for i in range(n):
                 token = arr[i]
 
-                if Calculator._is_unary_minus(token,arr,i):
-                    token = "unary-"
+                if token == "-":
+                    token = Calculator._classify_minus(arr, i)
+                    arr[i] = token
 
                 if Calculator.isNumber(token):
                     values.append(float(token))

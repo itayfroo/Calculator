@@ -8,7 +8,7 @@ def run_calculator():
             expression = Parser.get_parsed_expression(input("Enter Expression: "))
             print(Calculator.evaluateInfix(expression))
         except InvalidExpressionException as e:
-            print(e.get_message())
+            print(e)
 
 def main():
     try:

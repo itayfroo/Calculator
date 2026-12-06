@@ -31,6 +31,21 @@ class Validate:
         return token != ')' and not Calculator.isNumber(token) \
                         and not Calculator.is_right_unary_operator(token) or i==0
 
+
+    def _check_before_closer(self):
+        """
+        :return: True if before every ) there is a valid token else raises InvalidExpressionException
+        """
+        for i in range(len(self._expression)):
+            try:
+                if self._expression[i] ==')':
+                    if not (Calculator.isNumber(str(self._expression[i-1])) or
+                    str(self._expression[i-1]) in UnaryOperators.operators["right"]):
+                        raise InvalidExpressionException("before ')' can come only operand or left unary operator")
+            except:
+                raise InvalidExpressionException("')' problem")
+        return True
+
     def _check_binary_operators(self) -> bool:
         """
         :return: True if every binary operand is between 2 operands, else raise InvalidExpressionException
@@ -112,7 +127,17 @@ class Validate:
         return True
 
 
-
+    def _check_left_unary_operator(self):
+        operators = UnaryOperators.operators["left"]
+        for i in range(len(self._expression)):
+            if self._expression[i] in operators:
+                try:
+                    if self._expression[i + 1] != "(" and not Calculator.is_left_unary_operator(self._expression[i + 1]) \
+                    and not Calculator.isNumber(self._expression[i+1]):
+                        raise InvalidExpressionException(f"left unary operand has to come before a number: got {self._expression[i+1]} instead")
+                except:
+                    raise InvalidExpressionException(f"left unary operand has to come before a number!")
+        return True
 
     def validate_expression(self):
         return (
@@ -123,4 +148,8 @@ class Validate:
                 self._check_binary_operators()
                 and
                 self._check_tildes()
+                and
+                self._check_before_closer()
+                and
+                self._check_left_unary_operator()
         )

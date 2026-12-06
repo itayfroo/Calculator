@@ -18,7 +18,7 @@ class Validate:
         :param operators: all operators
         :return: True if char is a digit or an operator, else False
         """
-        return token.isdigit() or token in operators
+        return token in "0123456789" or token in operators
 
     @staticmethod
     def _not_legal_before_binary(token:str, i:int):
@@ -135,6 +135,10 @@ class Validate:
                 previous = arr[i - 1]
                 if Calculator.isNumber(str(previous))or previous in (")", "!"):
                     raise InvalidExpressionException("Invalid tilde position")
+
+                if previous == "-":
+                    if i < 2 or not (Calculator.isNumber(str(arr[i - 2]))or arr[i - 2] in (")", "!")):
+                        raise InvalidExpressionException("Tilde cannot follow a prefix minus!")
             j = i + 1
             while j < len(arr) and arr[j] == "-":
                 j += 1
@@ -142,7 +146,6 @@ class Validate:
                 raise InvalidExpressionException("Tilde requires a number")
 
         return True
-
 
     def validate_expression(self):
         return (

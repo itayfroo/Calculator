@@ -124,6 +124,10 @@ class Calculator:
             raise MathErrorException("Number exceeds supported range!")
         return True
 
+
+
+
+
     @staticmethod
     def evaluateInfix(arr):
         try:

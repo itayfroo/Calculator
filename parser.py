@@ -31,7 +31,7 @@ class Parser:
         for x in parsed_expression:
             if not Validate.check_char_validation(x,operators_dict):
                 raise InvalidExpressionException(f"a non exists operator {x}")
-            if x.isdigit():
+            if x in "0123456789":
                 operand = operand * 10 + float(x)
                 operand_flag = True
             else:

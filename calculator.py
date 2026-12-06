@@ -47,15 +47,6 @@ class Calculator:
 
 
     @staticmethod
-    def isRightAssociative(op:str):
-        """
-        :param op: operator
-        :return: True if op is right associative, else False
-        """
-        return op == '^'
-
-
-    @staticmethod
     def isNumber(token: str) -> bool:
         """
         :param token: string value
@@ -150,7 +141,7 @@ class Calculator:
 
                 else:
                     while (ops and ops[-1] != '(' and (Calculator.precedence(ops[-1]) > Calculator.precedence(token)
-                    or (Calculator.precedence(ops[-1]) == Calculator.precedence(token)and not Calculator.isRightAssociative(token)))):
+                    or (Calculator.precedence(ops[-1]) == Calculator.precedence(token)))):
                         op = ops.pop()
                         if Calculator.is_left_unary_operator(op):
                             val = values.pop()

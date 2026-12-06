@@ -9,12 +9,12 @@ class Calculator:
     precedences = precedences.get_operators_precedence()
 
     @staticmethod
-    def _is_real_number(num:float) ->bool:
-        return not isinstance(num,complex)
+    def _is_real_number(num: float) -> bool:
+        return not isinstance(num, complex)
 
     @staticmethod
-    def precedence(c:str):
-        return Calculator.precedences.get(c,-1)
+    def precedence(c: str):
+        return Calculator.precedences.get(c, -1)
 
     @staticmethod
     def _applyBinaryOperation(a, b, op):
@@ -25,30 +25,37 @@ class Calculator:
         :return: result of (a op b)
         """
         match op:
-            case '+': return bin.addition(a , b)
-            case '-': return bin.substruction(a , b)
-            case '*': return bin.multiplication(a, b)
-            case '/': return bin.devision(a,b)
-            case '^': return bin.power(a,b)
-            case '@': return bin.average(a,b)
-            case '$': return bin.maximum(a,b)
-            case '%': return bin.modulu(a,b)
-            case '&': return bin.minimum(a,b)
+            case "+":
+                return bin.addition(a, b)
+            case "-":
+                return bin.substruction(a, b)
+            case "*":
+                return bin.multiplication(a, b)
+            case "/":
+                return bin.devision(a, b)
+            case "^":
+                return bin.power(a, b)
+            case "@":
+                return bin.average(a, b)
+            case "$":
+                return bin.maximum(a, b)
+            case "%":
+                return bin.modulu(a, b)
+            case "&":
+                return bin.minimum(a, b)
         return 0
-
 
     @staticmethod
     def _applyUnaryOperation(val: float, op: str):
         match op:
-            case '!':
+            case "!":
                 return un.factorial(val)
-            case '~':
+            case "~":
                 return un.tilda(val)
-            case 'unary-' | 'sign-':
+            case "unary-" | "sign-":
                 return un.unary_minus(val)
             case _:
                 raise InvalidExpressionException(f"Unknown unary operator: {op}")
-
 
     @staticmethod
     def isNumber(token: str) -> bool:
@@ -58,16 +65,16 @@ class Calculator:
         """
         if not token:
             return False
-        start = 1 if token[0] == '-' else 0
+        start = 1 if token[0] == "-" else 0
         if start == 1 and len(token) == 1:
             return False
         for ch in token[start:]:
-            if not (ch.isdigit() or ch =='.'):
+            if not (ch.isdigit() or ch == "."):
                 return False
         return True
 
     @staticmethod
-    def _make_list_strList(expression:list) ->list[str]:
+    def _make_list_strList(expression: list) -> list[str]:
         """
         :param expression: list of operands and operators
         :return: expression list where each item is converted to string
@@ -77,7 +84,7 @@ class Calculator:
         return expression
 
     @staticmethod
-    def is_right_unary_operator(op:str) -> bool:
+    def is_right_unary_operator(op: str) -> bool:
         """
         :param op: string operator
         :return: True if op is right unary operator
@@ -106,7 +113,11 @@ class Calculator:
         previous = arr[i - 1]
         if previous in ("(", "unary-"):
             return "unary-"
-        if Calculator.isNumber(previous)or previous == ")" or Calculator.is_right_unary_operator(previous):
+        if (
+            Calculator.isNumber(previous)
+            or previous == ")"
+            or Calculator.is_right_unary_operator(previous)
+        ):
             return "-"
         return "sign-"
 
@@ -123,10 +134,6 @@ class Calculator:
         if answer in (float("inf"), float("-inf")):
             raise MathErrorException("Number exceeds supported range!")
         return True
-
-
-
-
 
     @staticmethod
     def evaluateInfix(arr):
@@ -148,8 +155,8 @@ class Calculator:
                 elif token == "(":
                     ops.append(token)
 
-                elif token == ')':
-                    while ops[-1] != '(':
+                elif token == ")":
+                    while ops[-1] != "(":
                         op = ops.pop()
                         if Calculator.is_left_unary_operator(op):
                             val = values.pop()
@@ -157,7 +164,9 @@ class Calculator:
                         else:
                             val2 = values.pop()
                             val1 = values.pop()
-                            values.append(Calculator._applyBinaryOperation(val1, val2, op))
+                            values.append(
+                                Calculator._applyBinaryOperation(val1, val2, op)
+                            )
 
                     ops.pop()
                     continue
@@ -166,8 +175,18 @@ class Calculator:
                     ops.append(token)
 
                 else:
-                    while (ops and ops[-1] != '(' and (Calculator.precedence(ops[-1]) > Calculator.precedence(token)
-                    or (Calculator.precedence(ops[-1]) == Calculator.precedence(token)))):
+                    while (
+                        ops
+                        and ops[-1] != "("
+                        and (
+                            Calculator.precedence(ops[-1])
+                            > Calculator.precedence(token)
+                            or (
+                                Calculator.precedence(ops[-1])
+                                == Calculator.precedence(token)
+                            )
+                        )
+                    ):
                         op = ops.pop()
                         if Calculator.is_left_unary_operator(op):
                             val = values.pop()
@@ -175,7 +194,9 @@ class Calculator:
                         else:
                             val2 = values.pop()
                             val1 = values.pop()
-                            values.append(Calculator._applyBinaryOperation(val1, val2, op))
+                            values.append(
+                                Calculator._applyBinaryOperation(val1, val2, op)
+                            )
 
                     if Calculator.is_right_unary_operator(token):
                         val = values.pop()
@@ -198,17 +219,12 @@ class Calculator:
             if len(values) != 1:
                 raise InvalidExpressionException("Invalid expression")
 
-
             answer = values[0]
             if Calculator.check_answer(answer):
                 return answer
-
 
         except InvalidExpressionException:
             raise
 
         except Exception as e:
             raise InvalidExpressionException(str(e)) from e
-
-
-

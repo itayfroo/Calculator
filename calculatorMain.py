@@ -2,6 +2,7 @@ from parser import Parser
 from calculator import Calculator
 from exceptions import InvalidExpressionException, ExitCalculatorException
 
+
 def run_calculator():
     while True:
         try:
@@ -10,12 +11,14 @@ def run_calculator():
         except InvalidExpressionException as e:
             print(e)
 
+
 def main():
     try:
         run_calculator()
     except KeyboardInterrupt as e:
         print()
         print(ExitCalculatorException())
+
 
 if __name__ == "__main__":
     main()

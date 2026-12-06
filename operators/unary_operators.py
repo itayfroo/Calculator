@@ -1,33 +1,29 @@
 from exceptions import FactorialException
 from operators.binary_operators import BinaryOperators
+
+
 class UnaryOperators:
-    operators = {
-        "left": ["~", "unary-", "sign-"],
-        "right": ["!"]
-    }
+    operators = {"left": ["~", "unary-", "sign-"], "right": ["!"]}
+
     @staticmethod
-    def tilda(oper:float) -> float:
+    def tilda(oper: float) -> float:
         """
         :param oper: float
         :return: -oper
         """
-        return BinaryOperators.multiplication(oper,-1)
+        return BinaryOperators.multiplication(oper, -1)
 
     @staticmethod
     def factorial(oper: float) -> float:
         if oper < 0:
-            raise FactorialException(
-                "Factorial cannot receive a negative number."
-            )
+            raise FactorialException("Factorial cannot receive a negative number.")
         if oper % 1 != 0:
-            raise FactorialException(
-                "Factorial requires an integer."
-            )
+            raise FactorialException("Factorial requires an integer.")
         answer = 1
         for i in range(2, int(oper) + 1):
             answer *= i
         return answer
 
     @staticmethod
-    def unary_minus(oper:float) ->float:
+    def unary_minus(oper: float) -> float:
         return UnaryOperators.tilda(oper)

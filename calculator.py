@@ -110,19 +110,18 @@ class Calculator:
             return "-"
         return "sign-"
 
-
     @staticmethod
-    def check_answer(answer:float) -> bool:
+    def check_answer(answer) -> bool:
         """
         :param answer: float answer
-        :return: True if the number is valid, else raises MathErrorException
+        :return: True if the answer is valid else raise MathErrorException
         """
-        if not Calculator._is_real_number(answer):
-            raise MathErrorException("complex number!")
-
-        if answer == "inf" or answer == "Nan":
-            raise MathErrorException("Too big of a number!")
-
+        if isinstance(answer, complex):
+            raise MathErrorException("Complex number!")
+        if answer != answer:
+            raise MathErrorException("Undefined mathematical result!")
+        if answer in (float("inf"), float("-inf")):
+            raise MathErrorException("Number exceeds supported range!")
         return True
 
     @staticmethod
@@ -200,8 +199,12 @@ class Calculator:
             if Calculator.check_answer(answer):
                 return answer
 
+
+        except InvalidExpressionException:
+            raise
+
         except Exception as e:
-            raise InvalidExpressionException(e.__str__())
+            raise InvalidExpressionException(str(e)) from e
 
 
 

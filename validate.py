@@ -60,8 +60,8 @@ class Validate:
                     if Validate._not_legal_before_binary(str(self._expression[i-1]),i):
                         raise InvalidExpressionException(f"Binary operator '{token}' has to come after an operand, "
                                                         f"got {self._expression[i-1]} instead!")
-                    elif self._expression[i+1] == ')' or ( self._expression[i+1] != '(' and not Calculator.isNumber(str(self._expression[i+1]))\
-                            and not self._expression[i+1] not in UnaryOperators.operators["left"]):
+                    elif not (self._expression[i + 1] in ("(", "-", "~")
+                    or Calculator.isNumber(str(self._expression[i + 1]))):
                         raise InvalidExpressionException(f"Binary operator '{token}' has to come before an operand, "
                                                  f"got {self._expression[i + 1]} instead!")
                 except:
@@ -126,18 +126,23 @@ class Validate:
                         raise InvalidExpressionException(f"Right unary operand has to come after a number!")
         return True
 
-
     def _check_left_unary_operator(self):
-        operators = UnaryOperators.operators["left"]
-        for i in range(len(self._expression)):
-            if self._expression[i] in operators:
-                try:
-                    if self._expression[i + 1] != "(" and not Calculator.is_left_unary_operator(self._expression[i + 1]) \
-                    and not Calculator.isNumber(self._expression[i+1]):
-                        raise InvalidExpressionException(f"left unary operand has to come before a number: got {self._expression[i+1]} instead")
-                except:
-                    raise InvalidExpressionException(f"left unary operand has to come before a number!")
+        arr = self._expression
+        for i, token in enumerate(arr):
+            if token != "~":
+                continue
+            if i > 0:
+                previous = arr[i - 1]
+                if Calculator.isNumber(str(previous))or previous in (")", "!"):
+                    raise InvalidExpressionException("Invalid tilde position")
+            j = i + 1
+            while j < len(arr) and arr[j] == "-":
+                j += 1
+            if j == len(arr) or not Calculator.isNumber(str(arr[j])):
+                raise InvalidExpressionException("Tilde requires a number")
+
         return True
+
 
     def validate_expression(self):
         return (

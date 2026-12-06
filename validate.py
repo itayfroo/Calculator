@@ -45,8 +45,8 @@ class Validate:
                     if Validate._not_legal_before_binary(str(self._expression[i-1]),i):
                         raise InvalidExpressionException(f"Binary operator '{token}' has to come after an operand, "
                                                         f"got {self._expression[i-1]} instead!")
-                    elif self._expression[i+1] != '(' and not Calculator.isNumber(str(self._expression[i+1]))\
-                            and not self._expression[i+1] not in UnaryOperators.operators["left"]:
+                    elif self._expression[i+1] == ')' or ( self._expression[i+1] != '(' and not Calculator.isNumber(str(self._expression[i+1]))\
+                            and not self._expression[i+1] not in UnaryOperators.operators["left"]):
                         raise InvalidExpressionException(f"Binary operator '{token}' has to come before an operand, "
                                                  f"got {self._expression[i + 1]} instead!")
                 except:

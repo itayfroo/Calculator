@@ -59,7 +59,7 @@ A command-line mathematical expression interpreter written in Python. The progra
 Start the interactive prompt from the project root:
 
 ```bash
-python tryCalc.py
+python calculatorMain.py
 ```
 
 Enter an expression at the prompt:

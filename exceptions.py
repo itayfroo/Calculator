@@ -23,4 +23,11 @@ class BracketsException(InvalidExpressionException):
 class ExitCalculatorException(KeyboardInterrupt):
     def __init__(self):
         super().__init__("ExitCalculatorException: calculator was ended by terminal!")
-        
+
+class MathErrorException(ValueError):
+    def __init__(self,message:str=""):
+        super().__init__(message)
+        self.__message = f"MathErrorException: {message}"
+
+    def get_message(self):
+        return self.__message

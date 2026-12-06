@@ -1,4 +1,4 @@
-from exceptions import InvalidExpressionException
+from exceptions import InvalidExpressionException, MathErrorException
 from operators.precedence import OperatorPrecedence
 from operators.binary_operators import BinaryOperators as bin
 from operators.unary_operators import UnaryOperators as un
@@ -7,6 +7,11 @@ from operators.unary_operators import UnaryOperators as un
 class Calculator:
     precedences = OperatorPrecedence()
     precedences = precedences.get_operators_precedence()
+
+    @staticmethod
+    def _is_real_number(num:float) ->bool:
+        return not isinstance(num,complex)
+
     @staticmethod
     def precedence(c:str):
         return Calculator.precedences.get(c,-1)
@@ -107,6 +112,20 @@ class Calculator:
 
 
     @staticmethod
+    def check_answer(answer:float) -> bool:
+        """
+        :param answer: float answer
+        :return: True if the number is valid, else raises MathErrorException
+        """
+        if not Calculator._is_real_number(answer):
+            raise MathErrorException("complex number!")
+
+        if answer == "inf" or answer == "Nan":
+            raise MathErrorException("Too big of a number!")
+
+        return True
+
+    @staticmethod
     def evaluateInfix(arr):
         try:
             values = []
@@ -116,7 +135,6 @@ class Calculator:
 
             for i in range(n):
                 token = arr[i]
-
                 if token == "-":
                     token = Calculator._classify_minus(arr, i)
                     arr[i] = token
@@ -177,9 +195,13 @@ class Calculator:
             if len(values) != 1:
                 raise InvalidExpressionException("Invalid expression")
 
-            return values[0]
+
+            answer = values[0]
+            if Calculator.check_answer(answer):
+                return answer
 
         except Exception as e:
             raise InvalidExpressionException(e.__str__())
+
 
 

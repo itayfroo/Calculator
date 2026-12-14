@@ -16,7 +16,7 @@ class Validate:
         :param operators: all operators
         :return: True if char is a digit or an operator, else False
         """
-        return token in "0123456789" or token in operators
+        return token in "0123456789." or token in operators
 
     @staticmethod
     def _not_legal_before_binary(token: str, i: int):

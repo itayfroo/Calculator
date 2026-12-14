@@ -56,8 +56,7 @@ class Calculator:
                 return un.unary_minus(val)
             case "#":
                 return un.hashtag(val)
-            case _:
-                raise InvalidExpressionException(f"Unknown unary operator: {op}")
+        raise InvalidExpressionException(f"Unknown binary operator: {op}")
 
     @staticmethod
     def isNumber(token: str) -> bool:

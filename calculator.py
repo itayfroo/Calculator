@@ -76,9 +76,7 @@ class Calculator:
 
         digits = token.replace(".", "")
 
-        return bool(digits) and all(
-            ch in "0123456789" for ch in digits
-        )
+        return bool(digits) and all(ch in "0123456789" for ch in digits)
 
     @staticmethod
     def _make_list_strList(expression: list) -> list[str]:
@@ -178,7 +176,7 @@ class Calculator:
                             values.append(
                                 Calculator._applyBinaryOperation(val1, val2, op)
                             )
-                        Calculator.check_answer(values[-1])  
+                        Calculator.check_answer(values[-1])
 
                     ops.pop()
                     continue
@@ -186,10 +184,18 @@ class Calculator:
                 elif Calculator.is_left_unary_operator(token):
                     ops.append(token)
                 else:
-                    while (ops
-                           and ops[-1] != "("
-                           and (Calculator.precedence(ops[-1])> Calculator.precedence(token)
-                           or (Calculator.precedence(ops[-1])== Calculator.precedence(token)))):
+                    while (
+                        ops
+                        and ops[-1] != "("
+                        and (
+                            Calculator.precedence(ops[-1])
+                            > Calculator.precedence(token)
+                            or (
+                                Calculator.precedence(ops[-1])
+                                == Calculator.precedence(token)
+                            )
+                        )
+                    ):
                         op = ops.pop()
                         if Calculator.is_left_unary_operator(op):
                             val = values.pop()

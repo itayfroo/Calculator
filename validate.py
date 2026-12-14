@@ -165,19 +165,17 @@ class Validate:
                 previous = arr[i - 1]
 
                 if (
-                        Calculator.isNumber(str(previous))
-                        or previous == ")"
-                        or Calculator.is_right_unary_operator(previous)
+                    Calculator.isNumber(str(previous))
+                    or previous == ")"
+                    or Calculator.is_right_unary_operator(previous)
                 ):
-                    raise InvalidExpressionException(
-                        "Invalid tilde position!"
-                    )
+                    raise InvalidExpressionException("Invalid tilde position!")
 
                 if previous == "-":
                     if i < 2 or not (
-                            Calculator.isNumber(str(arr[i - 2]))
-                            or arr[i - 2] == ")"
-                            or Calculator.is_right_unary_operator(arr[i - 2])
+                        Calculator.isNumber(str(arr[i - 2]))
+                        or arr[i - 2] == ")"
+                        or Calculator.is_right_unary_operator(arr[i - 2])
                     ):
                         raise InvalidExpressionException(
                             "Tilde cannot follow a prefix minus!"
@@ -189,9 +187,7 @@ class Validate:
                 j += 1
 
             if j == len(arr) or not Calculator.isNumber(str(arr[j])):
-                raise InvalidExpressionException(
-                    "Tilde requires a number!"
-                )
+                raise InvalidExpressionException("Tilde requires a number!")
 
         return True
 
@@ -234,11 +230,11 @@ class Validate:
 
     def validate_expression(self):
         return (
-                self._check_token_order()
-                and self._check_brackets_validation()
-                and self._check_right_unary_operators()
-                and self._check_binary_operators()
-                and self._check_tildes()
-                and self._check_before_closer()
-                and self._check_left_unary_operator()
+            self._check_token_order()
+            and self._check_brackets_validation()
+            and self._check_right_unary_operators()
+            and self._check_binary_operators()
+            and self._check_tildes()
+            and self._check_before_closer()
+            and self._check_left_unary_operator()
         )

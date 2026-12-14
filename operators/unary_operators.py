@@ -35,7 +35,9 @@ class UnaryOperators:
         if oper < 0:
             raise HashtagException("Cannot apply # on negative number!")
         elif oper % 1 != 0:
-            raise HashtagException(f"# operator requires an integer: got {oper} instead!")
+            raise HashtagException(
+                f"# operator requires an integer: got {oper} instead!"
+            )
         try:
             res = 0
             while oper != 0:

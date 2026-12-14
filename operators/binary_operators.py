@@ -1,3 +1,6 @@
+from exceptions import MathErrorException
+
+
 class BinaryOperators:
     operators = ["+", "-", "*", "/", "^", "%", "$", "@", "&"]
 
@@ -49,7 +52,13 @@ class BinaryOperators:
         :param oper2: float
         :return: oper1^oper2
         """
-        return pow(oper1, oper2)
+        if isinstance(oper1, int) and isinstance(oper2, int) and abs(oper1) > 1 and oper2 > 0:
+            if (abs(oper1).bit_length() - 1) * oper2 >= 14000:
+                raise MathErrorException("Power exceeds supported range!")
+        result = pow(oper1, oper2)
+        if isinstance(result, int) and result.bit_length() > 14000:
+            raise MathErrorException("Power exceeds supported range!")
+        return result
 
     @staticmethod
     def modulu(oper1: float, oper2: float) -> float:

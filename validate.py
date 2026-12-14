@@ -179,12 +179,50 @@ class Validate:
 
         return True
 
+    def _check_token_order(self) -> bool:
+        expecting_operand = True
+
+        for token in self._expression:
+            if Calculator.isNumber(str(token)):
+                if not expecting_operand:
+                    raise InvalidExpressionException("Missing operator!")
+                expecting_operand = False
+
+            elif token == "(":
+                if not expecting_operand:
+                    raise InvalidExpressionException("Invalid '(' position!")
+
+            elif token == ")":
+                if expecting_operand:
+                    raise InvalidExpressionException("Invalid ')' position!")
+
+            elif Calculator.is_right_unary_operator(token):
+                if expecting_operand:
+                    raise InvalidExpressionException("Missing operand!")
+
+            elif token in ("-", "~") and expecting_operand:
+                continue
+
+            elif token in BinaryOperators.operators:
+                if expecting_operand:
+                    raise InvalidExpressionException("Missing operand!")
+                expecting_operand = True
+
+            else:
+                raise InvalidExpressionException(f"Invalid token: {token}")
+
+        if expecting_operand:
+            raise InvalidExpressionException("Missing operand!")
+
+        return True
+
     def validate_expression(self):
         return (
-            self._check_brackets_validation()
-            and self._check_right_unary_operators()
-            and self._check_binary_operators()
-            and self._check_tildes()
-            and self._check_before_closer()
-            and self._check_left_unary_operator()
+                self._check_token_order()
+                and self._check_brackets_validation()
+                and self._check_right_unary_operators()
+                and self._check_binary_operators()
+                and self._check_tildes()
+                and self._check_before_closer()
+                and self._check_left_unary_operator()
         )

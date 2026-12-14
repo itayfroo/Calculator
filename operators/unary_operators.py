@@ -14,11 +14,13 @@ class UnaryOperators:
         return BinaryOperators.multiplication(oper, -1)
 
     @staticmethod
-    def factorial(oper: float) -> float:
+    def factorial(oper: float) -> int:
         if oper < 0:
             raise FactorialException("Factorial cannot receive a negative number.")
         if oper % 1 != 0:
             raise FactorialException("Factorial requires an integer.")
+        if oper > 1500:
+            raise FactorialException("Factorial exceeds supported range!")
         answer = 1
         for i in range(2, int(oper) + 1):
             answer *= i
@@ -33,7 +35,9 @@ class UnaryOperators:
         if oper < 0:
             raise HashtagException("Cannot apply # on negative number!")
         elif oper % 1 != 0:
-            raise HashtagException(f"# operator requires an integer: got {oper} instead!")
+            raise HashtagException(
+                f"# operator requires an integer: got {oper} instead!"
+            )
         try:
             res = 0
             while oper != 0:

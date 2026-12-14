@@ -156,32 +156,82 @@ class Validate:
 
     def _check_left_unary_operator(self):
         arr = self._expression
+
         for i, token in enumerate(arr):
             if token != "~":
                 continue
+
             if i > 0:
                 previous = arr[i - 1]
-                if Calculator.isNumber(str(previous)) or previous in (")", "!"):
-                    raise InvalidExpressionException("Invalid tilde position")
+
+                if (
+                    Calculator.isNumber(str(previous))
+                    or previous == ")"
+                    or Calculator.is_right_unary_operator(previous)
+                ):
+                    raise InvalidExpressionException("Invalid tilde position!")
 
                 if previous == "-":
                     if i < 2 or not (
-                        Calculator.isNumber(str(arr[i - 2])) or arr[i - 2] in (")", "!")
+                        Calculator.isNumber(str(arr[i - 2]))
+                        or arr[i - 2] == ")"
+                        or Calculator.is_right_unary_operator(arr[i - 2])
                     ):
                         raise InvalidExpressionException(
                             "Tilde cannot follow a prefix minus!"
                         )
+
             j = i + 1
+
             while j < len(arr) and arr[j] == "-":
                 j += 1
+
             if j == len(arr) or not Calculator.isNumber(str(arr[j])):
-                raise InvalidExpressionException("Tilde requires a number")
+                raise InvalidExpressionException("Tilde requires a number!")
+
+        return True
+
+    def _check_token_order(self) -> bool:
+        expecting_operand = True
+
+        for token in self._expression:
+            if Calculator.isNumber(str(token)):
+                if not expecting_operand:
+                    raise InvalidExpressionException("Missing operator!")
+                expecting_operand = False
+
+            elif token == "(":
+                if not expecting_operand:
+                    raise InvalidExpressionException("Invalid '(' position!")
+
+            elif token == ")":
+                if expecting_operand:
+                    raise InvalidExpressionException("Invalid ')' position!")
+
+            elif Calculator.is_right_unary_operator(token):
+                if expecting_operand:
+                    raise InvalidExpressionException("Missing operand!")
+
+            elif token in ("-", "~") and expecting_operand:
+                continue
+
+            elif token in BinaryOperators.operators:
+                if expecting_operand:
+                    raise InvalidExpressionException("Missing operand!")
+                expecting_operand = True
+
+            else:
+                raise InvalidExpressionException(f"Invalid token: {token}")
+
+        if expecting_operand:
+            raise InvalidExpressionException("Missing operand!")
 
         return True
 
     def validate_expression(self):
         return (
-            self._check_brackets_validation()
+            self._check_token_order()
+            and self._check_brackets_validation()
             and self._check_right_unary_operators()
             and self._check_binary_operators()
             and self._check_tildes()

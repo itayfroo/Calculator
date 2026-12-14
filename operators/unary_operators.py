@@ -36,7 +36,7 @@ class UnaryOperators:
             res=0
             while oper!=0:
                 res+=oper%10
-                oper/=10
+                oper//=10
             return res
         except:
             raise HashtagException("# operator error!")

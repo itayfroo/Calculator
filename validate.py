@@ -156,26 +156,42 @@ class Validate:
 
     def _check_left_unary_operator(self):
         arr = self._expression
+
         for i, token in enumerate(arr):
             if token != "~":
                 continue
+
             if i > 0:
                 previous = arr[i - 1]
-                if Calculator.isNumber(str(previous)) or previous in (")", "!"):
-                    raise InvalidExpressionException("Invalid tilde position")
+
+                if (
+                        Calculator.isNumber(str(previous))
+                        or previous == ")"
+                        or Calculator.is_right_unary_operator(previous)
+                ):
+                    raise InvalidExpressionException(
+                        "Invalid tilde position!"
+                    )
 
                 if previous == "-":
                     if i < 2 or not (
-                        Calculator.isNumber(str(arr[i - 2])) or arr[i - 2] in (")", "!")
+                            Calculator.isNumber(str(arr[i - 2]))
+                            or arr[i - 2] == ")"
+                            or Calculator.is_right_unary_operator(arr[i - 2])
                     ):
                         raise InvalidExpressionException(
                             "Tilde cannot follow a prefix minus!"
                         )
+
             j = i + 1
+
             while j < len(arr) and arr[j] == "-":
                 j += 1
+
             if j == len(arr) or not Calculator.isNumber(str(arr[j])):
-                raise InvalidExpressionException("Tilde requires a number")
+                raise InvalidExpressionException(
+                    "Tilde requires a number!"
+                )
 
         return True
 

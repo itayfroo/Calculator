@@ -36,10 +36,12 @@ class UnaryOperators:
             raise HashtagException("Cannot apply # on negative number!")
         try:
             res = 0
-            oper = str(oper)
+            if oper % 1 == 0:
+                oper = int(oper)
+            oper = str(oper).split("e")[0]
             for i in oper:
-                if i!='.':
-                    res+=int(i)
+                if i != ".":
+                    res += int(i)
             return res
-        except:
+        except Exception:
             raise HashtagException("# operator error!")

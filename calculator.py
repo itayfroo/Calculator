@@ -54,6 +54,8 @@ class Calculator:
                 return un.tilda(val)
             case "unary-" | "sign-":
                 return un.unary_minus(val)
+            case "#":
+                return un.hashtag(val)
             case _:
                 raise InvalidExpressionException(f"Unknown unary operator: {op}")
 

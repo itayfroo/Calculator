@@ -1,9 +1,9 @@
-from exceptions import FactorialException
+from exceptions import FactorialException, HashtagException
 from operators.binary_operators import BinaryOperators
 
 
 class UnaryOperators:
-    operators = {"left": ["~", "unary-", "sign-"], "right": ["!"]}
+    operators = {"left": ["~", "unary-", "sign-"], "right": ["!","#"]}
 
     @staticmethod
     def tilda(oper: float) -> float:
@@ -27,3 +27,16 @@ class UnaryOperators:
     @staticmethod
     def unary_minus(oper: float) -> float:
         return UnaryOperators.tilda(oper)
+
+    @staticmethod
+    def hashtag(oper: float) -> float:
+        if oper<0:
+            raise HashtagException("Cannot apply # on negative number!")
+        try:
+            res=0
+            while oper!=0:
+                res+=oper%10
+                oper/=10
+            return res
+        except:
+            raise HashtagException("# operator error!")

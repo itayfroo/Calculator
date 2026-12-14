@@ -61,19 +61,20 @@ class Calculator:
 
     @staticmethod
     def isNumber(token: str) -> bool:
-        """
-        :param token: string value
-        :return: True if token is a number, else False
-        """
         if not token:
             return False
-        start = 1 if token[0] == "-" else 0
-        if start == 1 and len(token) == 1:
+
+        if token[0] == "-":
+            token = token[1:]
+
+        if not token or token.count(".") > 1:
             return False
-        for ch in token[start:]:
-            if not (ch.isdigit() or ch == "."):
-                return False
-        return True
+
+        digits = token.replace(".", "")
+
+        return bool(digits) and all(
+            ch in "0123456789" for ch in digits
+        )
 
     @staticmethod
     def _make_list_strList(expression: list) -> list[str]:

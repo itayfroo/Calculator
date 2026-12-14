@@ -4,7 +4,6 @@ A Python command-line calculator that parses, validates and evaluates mathematic
 
 ## Features
 
-- Integer input and fractional results
 - Custom operators and precedence
 - Three types of minus: binary, unary and sign
 - Nested parentheses

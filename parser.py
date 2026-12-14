@@ -16,29 +16,28 @@ class Parser:
 
     @staticmethod
     def _parsed_expression_list(expression: str) -> list:
-        """
-        :param expression: string math expression
-        :return: parsed list of operands and operators
-        """
         parsed_expression = Parser._parse_expression_spaces_tabs(expression)
         expression_list = []
-        operand_flag = False
-        operand = 0
+        operand = ""
+
         operators_dict = OperatorPrecedence().get_operators_precedence().keys()
+
         for x in parsed_expression:
             if not Validate.check_char_validation(x, operators_dict):
-                raise InvalidExpressionException(f"a non exists operator {x}")
-            if x in "0123456789":
-                operand = operand * 10 + float(x)
-                operand_flag = True
+                raise InvalidExpressionException(f"Invalid character: {x}")
+
+            if x in "0123456789.":
+                operand += x
             else:
-                if operand_flag:
+                if operand:
                     expression_list.append(operand)
-                    operand_flag = False
-                    operand = 0
+                    operand = ""
+
                 expression_list.append(x)
-        if operand_flag:
+
+        if operand:
             expression_list.append(operand)
+
         return expression_list
 
     @staticmethod

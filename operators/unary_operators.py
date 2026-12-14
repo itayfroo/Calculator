@@ -34,15 +34,12 @@ class UnaryOperators:
     def hashtag(oper: float) -> float:
         if oper < 0:
             raise HashtagException("Cannot apply # on negative number!")
-        elif oper % 1 != 0:
-            raise HashtagException(
-                f"# operator requires an integer: got {oper} instead!"
-            )
         try:
             res = 0
-            while oper != 0:
-                res += oper % 10
-                oper //= 10
+            oper = str(oper)
+            for i in oper:
+                if i!='.':
+                    res+=int(i)
             return res
         except:
             raise HashtagException("# operator error!")

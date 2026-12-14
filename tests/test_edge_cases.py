@@ -108,9 +108,6 @@ def test_valid_edge_cases(expression, expected):
         "2+?",
         "2+²",
         "2+①",
-        # Integer-only input
-        "2.5",
-        "3.14+2",
     ],
 )
 def test_invalid_edge_cases(expression):

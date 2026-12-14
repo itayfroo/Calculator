@@ -7,11 +7,6 @@ class InvalidExpressionException(Exception):
         return self.__message
 
 
-class FactorialException(InvalidExpressionException):
-    def __init__(self, message: str = ""):
-        super().__init__(f"FactorialException: {message}")
-
-
 class BracketsException(InvalidExpressionException):
     def __init__(self, message: str = ""):
         super().__init__(f"BracketsException: {message}")
@@ -25,3 +20,13 @@ class ExitCalculatorException(KeyboardInterrupt):
 class MathErrorException(InvalidExpressionException):
     def __init__(self, message: str = ""):
         super().__init__(f"MathErrorException: {message}")
+
+
+class FactorialException(MathErrorException):
+    def __init__(self, message: str = ""):
+        super().__init__(f"FactorialException: {message}")
+
+
+class HashtagException(MathErrorException):
+    def __init__(self,message:str=''):
+        super().__init__(f"HashtagException: {message}")

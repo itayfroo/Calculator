@@ -153,7 +153,13 @@ class Calculator:
                     arr[i] = token
 
                 if Calculator.isNumber(token):
-                    values.append(float(token))
+                    if "." in token:
+                        value = float(token)
+                    else:
+                        value = int(token)
+
+                    Calculator.check_answer(value)
+                    values.append(value)
 
                 elif token == "(":
                     ops.append(token)

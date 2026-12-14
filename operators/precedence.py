@@ -1,6 +1,3 @@
-from typing import Any, Callable
-
-
 class OperatorPrecedence:
     def __init__(self):
         self._precedence = {}
@@ -20,7 +17,7 @@ class OperatorPrecedence:
             "@": 5,
             "~": 6,
             "!": 6,
-            "#":6,
+            "#": 6,
             "sign-": 7,
             "(": 8,
             ")": 8,

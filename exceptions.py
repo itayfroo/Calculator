@@ -28,5 +28,5 @@ class FactorialException(MathErrorException):
 
 
 class HashtagException(MathErrorException):
-    def __init__(self,message:str=''):
+    def __init__(self, message: str = ""):
         super().__init__(f"HashtagException: {message}")

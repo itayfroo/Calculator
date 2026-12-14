@@ -1,8 +1,8 @@
 import pytest
 
-from parser import Parser
 from calculator import Calculator
 from exceptions import InvalidExpressionException
+from parser import Parser
 
 
 @pytest.mark.parametrize("expression", ["2*^3", "abcdef", "", " \t \t ", "2-+3"])

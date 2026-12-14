@@ -1,6 +1,6 @@
 from exceptions import InvalidExpressionException, MathErrorException
-from operators.precedence import OperatorPrecedence
 from operators.binary_operators import BinaryOperators as bin
+from operators.precedence import OperatorPrecedence
 from operators.unary_operators import UnaryOperators as un
 
 

@@ -1,3 +1,7 @@
-﻿.idea/workspace.xml
-*/.pyc
-__pycache__
+﻿.idea/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.venv/

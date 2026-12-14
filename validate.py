@@ -1,8 +1,8 @@
-from exceptions import InvalidExpressionException, BracketsException
+from calculator import Calculator
+from exceptions import BracketsException, InvalidExpressionException
 from operators.binary_operators import BinaryOperators
 from operators.precedence import OperatorPrecedence
 from operators.unary_operators import UnaryOperators
-from calculator import Calculator
 
 
 class Validate:
@@ -150,7 +150,7 @@ class Validate:
                         float(self._expression[i - 1])
                     except:
                         raise InvalidExpressionException(
-                            f"Right unary operand has to come after a number!"
+                            "Right unary operand has to come after a number!"
                         )
         return True
 

@@ -39,7 +39,7 @@ class BinaryOperators:
         try:
             result = oper1 / oper2
             return result
-        except ArithmeticError as e:
+        except ArithmeticError:
             raise ArithmeticError("Can't devide by zero!")
 
     @staticmethod
@@ -62,7 +62,7 @@ class BinaryOperators:
         try:
             result = oper1 % oper2
             return result
-        except ArithmeticError as e:
+        except ArithmeticError:
             raise ArithmeticError("Can't modulu by zero!")
 
     @staticmethod
@@ -72,7 +72,7 @@ class BinaryOperators:
         :param oper2: float
         :return: max(oper1,oper2)
         """
-        return oper1 if oper1 > oper2 else oper2
+        return max(oper2, oper1)
 
     @staticmethod
     def minimum(oper1: float, oper2: float) -> float:
@@ -81,7 +81,7 @@ class BinaryOperators:
         :param oper2: float
         :return: min(oper1,oper2)
         """
-        return oper2 if oper1 > oper2 else oper1
+        return min(oper1, oper2)
 
     @staticmethod
     def average(oper1: float, oper2: float) -> float:

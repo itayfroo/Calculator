@@ -1,6 +1,6 @@
-from parser import Parser
 from calculator import Calculator
-from exceptions import InvalidExpressionException, ExitCalculatorException
+from exceptions import ExitCalculatorException, InvalidExpressionException
+from parser import Parser
 
 
 def run_calculator():
@@ -15,7 +15,7 @@ def run_calculator():
 def main():
     try:
         run_calculator()
-    except KeyboardInterrupt as e:
+    except KeyboardInterrupt:
         print()
         print(ExitCalculatorException())
 

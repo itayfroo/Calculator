@@ -1,7 +1,7 @@
 import pytest
 
-from parser import Parser
 from calculator import Calculator
+from parser import Parser
 
 
 @pytest.mark.parametrize(

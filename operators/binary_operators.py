@@ -43,7 +43,7 @@ class BinaryOperators:
             result = oper1 / oper2
             return result
         except ArithmeticError:
-            raise ArithmeticError("Can't devide by zero!")
+            raise MathErrorException("Can't devide by zero!")
 
     @staticmethod
     def power(oper1: float, oper2: float) -> float:
@@ -55,6 +55,8 @@ class BinaryOperators:
         if isinstance(oper1, int) and isinstance(oper2, int) and abs(oper1) > 1 and oper2 > 0:
             if (abs(oper1).bit_length() - 1) * oper2 >= 14000:
                 raise MathErrorException("Power exceeds supported range!")
+        if oper1==0 and oper2 == 0:
+            raise MathErrorException("undefined 0^0!")
         result = pow(oper1, oper2)
         if isinstance(result, int) and result.bit_length() > 14000:
             raise MathErrorException("Power exceeds supported range!")
